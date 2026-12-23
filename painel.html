@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel Administrativo | Bem Bonita</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#FDF6F0;color:#49352F}
+a{color:inherit;text-decoration:none}
+#carregando{position:fixed;inset:0;background:#FDF6F0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:99}
+#conteudo{display:none}
+.topo{background:#49352F;color:#fff;padding:16px 18px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:800;line-height:1}
+.logo span{color:#D8B9A6}
+.logo small{display:block;font-size:9px;letter-spacing:3px;color:#D8B9A6;font-family:Arial,sans-serif}
+.btn-sair{background:#FF5C8A;border:none;color:#fff;padding:10px 20px;border-radius:999px;font-weight:800;cursor:pointer;font-family:Arial,sans-serif}
+.caixa{max-width:680px;margin:0 auto;padding:24px 16px 50px}
+.boas{font-family:Arial,sans-serif;font-size:13px;color:#888}
+.caixa h1{font-size:30px;margin:6px 0 6px;font-weight:400}
+.caixa p.sub{font-family:Arial,sans-serif;font-size:14px;color:#888;line-height:1.6}
+.aviso-admin{background:#FFF3CD;border:1px solid #F0D98C;padding:12px;border-radius:12px;font-family:Arial,sans-serif;font-size:13px;margin-top:14px}
+.card{background:#fff;border:1px solid #F0E6DE;border-radius:20px;padding:26px;margin-top:18px;display:block}
+.card .etiqueta{font-family:Arial,sans-serif;font-size:11px;letter-spacing:2px;color:#A77B61;font-weight:700}
+.card h2{font-size:32px;font-weight:400;margin:14px 0 8px}
+.card p{font-family:Arial,sans-serif;font-size:14px;color:#888;line-height:1.6}
+.card .seta{text-align:right;font-size:20px;color:#A77B61;margin-top:6px}
+.card.bloqueado{opacity:0.7}
+.badge-bloq{display:inline-block;background:#F0E6DE;color:#888;padding:5px 10px;border-radius:999px;font-family:Arial,sans-serif;font-size:11px;font-weight:700;margin-top:10px}
+.icone{width:52px;height:52px;background:#FDF2EA;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:18px}
+.card-rosa{background:#FBE9E2;border-radius:20px;padding:26px;margin-top:18px;display:flex;gap:16px}
+.card-rosa .circulo{width:58px;height:58px;min-width:58px;border:1px solid #A77B61;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;color:#A77B61}
+.card-rosa .etiqueta{font-family:Arial,sans-serif;font-size:11px;letter-spacing:2px;color:#A77B61;font-weight:700}
+.card-rosa h2{font-size:32px;font-weight:400;margin:10px 0 8px}
+.card-rosa p{font-family:Arial,sans-serif;font-size:14px;color:#888;line-height:1.6}
+.btn-agenda{display:block;background:#49352F;color:#fff;text-align:center;padding:16px;border-radius:12px;font-weight:800;font-family:Arial,sans-serif;margin-top:20px}
+.rodape{text-align:center;margin-top:30px;padding-top:22px;border-top:1px solid #EDE3DC;font-family:Arial,sans-serif;font-size:13px;color:#888;line-height:1.8}
+</style>
+</head>
+<body>
+
+<div id="carregando">
+  <b style="font-size:22px">Bem Bonita 💖</b>
+  <span style="color:#888;font-size:14px">Verificando seu login...</span>
+</div>
+
+<div id="conteudo">
+<header class="topo">
+  <a href="index.html" class="logo">Bem <span>Bonita</span><small>STUDIO DE BELEZA</small></a>
+  <button class="btn-sair" id="btnSair">Sair</button>
+</header>
+
+<div class="caixa">
+  <div class="boas">PAINEL ADMINISTRATIVO</div>
+  <h1>Olá, <span id="nomeSpan">...</span>! 💖</h1>
+  <p class="sub">Gerencie seus serviços e agendamentos</p>
+  <div id="avisoPermissao"></div>
+
+  <!-- PREÇOS - SÓ NAYANE EDITA -->
+  <a href="precos.html" class="card" id="cardPrecos">
+    <div class="etiqueta">VALORES</div>
+    <h2>Preços</h2>
+    <p>Consulte e atualize os valores dos serviços.</p>
+    <div id="badgePrecos"></div>
+    <div class="seta">↗</div>
+  </a>
+
+  <!-- GALERIA - SÓ NAYANE EDITA -->
+  <a href="galeria.html" class="card" id="cardGaleria">
+    <div class="icone">▦</div>
+    <div class="etiqueta">IDENTIDADE VISUAL</div>
+    <h2>Galeria de fotos</h2>
+    <p>Gerencie as imagens e fotos do Studio.</p>
+    <div id="badgeGaleria"></div>
+    <div class="seta">↗</div>
+  </a>
+
+  <!-- SERVIÇOS - SÓ NAYANE EDITA -->
+  <a href="servicos.html" class="card" id="cardServicos">
+    <div class="etiqueta">SERVIÇOS</div>
+    <h2>Serviços</h2>
+    <p>Gerencie os serviços do Studio.</p>
+    <div id="badgeServicos"></div>
+    <div class="seta">↗</div>
+  </a>
+
+  <!-- AGENDA - TODAS PODEM VER A DELA -->
+  <div class="card-rosa">
+    <div class="circulo">✦</div>
+    <div>
+      <div class="etiqueta">ORGANIZAÇÃO DO STUDIO</div>
+      <h2>Tudo em harmonia.</h2>
+      <p>Acompanhe a sua agenda e mantenha as informações do Studio sempre organizadas.</p>
+      <a href="agenda.html" class="btn-agenda">Acessar agenda &nbsp; →</a>
+    </div>
+  </div>
+
+  <div class="rodape">
+    Studio De Beleza Bem Bonita<br>
+    Beleza em cada detalhe ♡
+  </div>
+</div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "SUA_API_KEY",
+  authDomain: "SEU_PROJETO.firebaseapp.com",
+  projectId: "SEU_PROJECT_ID",
+  storageBucket: "SEU_PROJETO.appspot.com",
+  messagingSenderId: "SEU_ID",
+  appId: "SEU_APP_ID"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+document.getElementById('btnSair').onclick = async () => { await signOut(auth); window.location.href='login.html'; };
+
+onAuthStateChanged(auth, async (user) => {
+  if(!user){ window.location.href='login.html'; return; }
+  document.getElementById('carregando').style.display='none';
+  document.getElementById('conteudo').style.display='block';
+
+  const userDoc = await getDoc(doc(db, "Usuarios", user.uid));
+  const nome = userDoc.exists() ? userDoc.data().nome : '';
+  document.getElementById('nomeSpan').innerText = nome;
+
+  // 👑 SÓ NAYANE PODE EDITAR
+  const eNayane = (nome === 'Nayane');
+
+  if(eNayane){
+    document.getElementById('avisoPermissao').innerHTML = '<div class="aviso-admin">👑 Você é administradora! Você pode editar preços, fotos e serviços.</div>';
+  } else {
+    document.getElementById('avisoPermissao').innerHTML = '<div class="aviso-admin">🔒 Você pode ver, mas só a Nayane pode editar preços, fotos e serviços.</div>';
+    // Trava os cliques - se não for Nayane, não abre a edição
+    ['cardPrecos','cardGaleria','cardServicos'].forEach(id=>{
+      const el = document.getElementById(id);
+      el.classList.add('bloqueado');
+      el.addEventListener('click', (e)=>{ e.preventDefault(); alert('Só a Nayane pode editar isso! 💖'); });
+    });
+    document.getElementById('badgePrecos').innerHTML = '<span class="badge-bloq">🔒 Só Nayane edita</span>';
+    document.getElementById('badgeGaleria').innerHTML = '<span class="badge-bloq">🔒 Só Nayane edita</span>';
+    document.getElementById('badgeServicos').innerHTML = '<span class="badge-bloq">🔒 Só Nayane edita</span>';
+  }
+});
+</script>
+</body>
+</html>
