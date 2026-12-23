@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consultar Horários - Bem Bonita</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#fdf2f5;padding:20px}
+.topo{background:#e75480;color:white;padding:20px;text-align:center;border-radius:15px}
+.topo a{color:white;text-decoration:none;font-size:14px}
+h1{font-size:24px;margin:5px 0}
+.card{background:white;padding:20px;border-radius:15px;margin:15px 0;box-shadow:0 2px 10px rgba(0,0,0,0.08)}
+.card h2{color:#e75480;margin-bottom:10px}
+label{display:block;margin:12px 0 5px;font-weight:bold;color:#333}
+input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:16px}
+button{width:100%;background:#e75480;color:white;border:none;padding:15px;border-radius:10px;font-size:17px;font-weight:bold;margin-top:15px}
+.horario{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee}
+.disponivel{color:green;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="topo">
+<a href="index.html">← Voltar</a>
+<h1>💇‍♀️ Bem Bonita</h1>
+<p>Consultar Horários</p>
+</div>
+
+<div class="card">
+<h2>📅 Horários Disponíveis</h2>
+<div class="horario"><span>Segunda - Sexta</span><b>09:00 - 19:00</b></div>
+<div class="horario"><span>Sábado</span><b>08:00 - 18:00</b></div>
+<div class="horario"><span>Domingo</span><b>Fechado</b></div>
+</div>
+
+<div class="card">
+<h2>✨ Agendar</h2>
+<label>Seu nome</label>
+<input id="nome" placeholder="Seu nome">
+<label>Serviço</label>
+<select id="servico">
+<option>Corte de Cabelo - R$ 60</option>
+<option>Escova - R$ 50</option>
+<option>Manicure - R$ 40</option>
+<option>Pedicure - R$ 45</option>
+<option>Design de Sobrancelha - R$ 35</option>
+<option>Maquiagem - R$ 90</option>
+</select>
+<label>Data</label>
+<input type="date" id="data">
+<label>Horário</label>
+<select id="hora">
+<option>09:00</option><option>10:00</option><option>11:00</option>
+<option>13:00</option><option>14:00</option><option>15:00</option>
+<option>16:00</option><option>17:00</option><option>18:00</option>
+</select>
+<button onclick="agendar()">Agendar pelo WhatsApp</button>
+<p id="msg" style="text-align:center;margin-top:10px;color:#e75480;font-weight:bold"></p>
+</div>
+
+<script>
+function agendar(){
+var nome=document.getElementById('nome').value;
+var servico=document.getElementById('servico').value;
+var data=document.getElementById('data').value;
+var hora=document.getElementById('hora').value;
+if(!nome||!data){document.getElementById('msg').innerText='Preencha nome e data!';return;}
+var texto='Olá Bem Bonita! Quero agendar: '+servico+' - Dia: '+data+' às '+hora+' - Nome: '+nome;
+window.open('https://wa.me/5531999999999?text='+encodeURIComponent(texto),'_blank');
+}
+</script>
+</body>
+</html>
